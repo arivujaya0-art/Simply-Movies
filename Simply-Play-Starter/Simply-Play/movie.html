@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details | Simply Play</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">SIMPLY PLAY</a>
+    <a href="index.html" class="back-home">← Home</a>
+  </header>
+
+  <main class="movie-details-container">
+    <p id="movieMessage">Loading movie details...</p>
+
+    <section id="movieDetails" class="movie-details" hidden>
+      <div class="details-poster">
+        <img id="moviePoster" src="" alt="Movie poster">
+      </div>
+
+      <div class="details-content">
+        <p class="movie-language">TAMIL MOVIE</p>
+        <h1 id="movieTitle"></h1>
+        <p id="movieReleaseDate" class="release-date"></p>
+        <p id="movieDescription" class="movie-description"></p>
+
+        <div id="trailerSection" hidden>
+          <a id="trailerButton" class="trailer-button"
+             href="#" target="_blank" rel="noopener noreferrer">
+            ▶ WATCH TRAILER
+          </a>
+        </div>
+
+        <h2>Download Options</h2>
+        <div id="downloadOptions" class="download-options"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/movie.js"></script>
+</body>
+</html>

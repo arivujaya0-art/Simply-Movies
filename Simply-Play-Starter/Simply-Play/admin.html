@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simply Play | Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { min-height: 100vh; }
+
+    .admin-wrap {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .admin-box {
+      background: #171717;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .admin-box h2 { margin-bottom: 20px; }
+
+    .admin-input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 15px;
+      background: #252525;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .admin-label {
+      color: #ccc;
+      font-size: 13px;
+    }
+
+    .admin-button {
+      background: #e50914;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px 5px 5px 0;
+    }
+
+    .admin-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .secondary { background: #444; }
+
+    .movie-row {
+      background: #222;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .movie-row img {
+      width: 65px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .movie-info { flex: 1; }
+
+    .hidden { display: none !important; }
+
+    #message {
+      margin: 12px 0;
+      color: #ff7777;
+    }
+
+    #posterPreview {
+      display: block;
+      max-width: 150px;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 10px 0 15px;
+    }
+
+    .help-text {
+      color: #aaa;
+      font-size: 12px;
+      margin: 5px 0 10px;
+    }
+
+    @media(max-width:600px) {
+      .movie-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">SIMPLY <span>PLAY</span></a>
+  <nav>
+    <a href="index.html">View Website</a>
+  </nav>
+</header>
+
+<main class="admin-wrap">
+
+  <!-- LOGIN -->
+  <section class="admin-box" id="loginSection">
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+      <label class="admin-label">Email</label>
+      <input class="admin-input" id="email" type="email" required>
+
+      <label class="admin-label">Password</label>
+      <input class="admin-input" id="password" type="password" required>
+
+      <button class="admin-button" type="submit">LOGIN</button>
+    </form>
+
+    <p id="loginMessage"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="admin-box">
+      <h2>Simply Play Dashboard</h2>
+      <p>Manage your latest Tamil movies.</p>
+      <button class="admin-button secondary" id="logoutBtn">
+        LOGOUT
+      </button>
+    </div>
+
+    <!-- MOVIE FORM -->
+    <div class="admin-box">
+
+      <h2 id="formTitle">Add New Movie</h2>
+
+      <form id="movieForm">
+
+        <label class="admin-label">Movie Name</label>
+        <input class="admin-input" id="title" required>
+
+        <label class="admin-label">Poster Image URL</label>
+        <input
+          class="admin-input"
+          id="posterUrl"
+          type="url"
+          placeholder="https://example.com/poster.jpg"
+          required
+        >
+
+        <p class="help-text">
+          Paste a direct HTTPS image URL. JPG, PNG or WEBP links are supported.
+        </p>
+
+        <img
+          id="posterPreview"
+          class="hidden"
+          alt="Poster preview"
+        >
+
+        <label class="admin-label">YouTube Trailer URL</label>
+        <input
+          class="admin-input"
+          id="trailerUrl"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+        >
+
+        <label class="admin-label">Movie Description</label>
+        <textarea
+          class="admin-input"
+          id="description"
+          rows="4"
+        ></textarea>
+
+        <label class="admin-label">Release Date</label>
+        <input
+          class="admin-input"
+          id="releaseDate"
+          type="date"
+        >
+
+        <label class="admin-label">Authorized Download Links</label>
+
+        <p class="help-text">
+          One link per line: 720p | https://your-authorized-file-url
+        </p>
+
+        <textarea
+          class="admin-input"
+          id="downloads"
+          rows="4"
+          placeholder="720p | https://example.com/video.mp4&#10;1080p | https://example.com/video-hd.mp4"
+        ></textarea>
+
+        <label class="admin-label">
+          <input type="checkbox" id="published" checked>
+          Publish movie on homepage
+        </label>
+
+        <br><br>
+
+        <button
+          class="admin-button"
+          type="submit"
+          id="saveBtn"
+        >
+          ADD MOVIE
+        </button>
+
+        <button
+          class="admin-button secondary hidden"
+          type="button"
+          id="cancelEdit"
+        >
+          CANCEL EDIT
+        </button>
+
+      </form>
+
+      <p id="message"></p>
+
+    </div>
+
+    <!-- MOVIE LIST -->
+    <div class="admin-box">
+      <h2>Manage Movies</h2>
+      <div id="movieList">Loading movies...</div>
+    </div>
+
+  </section>
+
+</main>
+
+<script type="module" src="js/admin.js"></script>
+
+</body>
+</html>
